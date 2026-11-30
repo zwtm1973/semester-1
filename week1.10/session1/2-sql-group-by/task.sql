@@ -21,3 +21,4 @@ SELECT restaurant_id, COUNT(*), COUNT(driver_id) FROM orders GROUP BY restaurant
 
 SELECT cuisine, name, COUNT(*) FROM restaurants GROUP BY cuisine;
 -- The name column only shows one of the multiple restaurant names who have their respective cuisine. Instead, a tuple could be used to display multiple names.
+
