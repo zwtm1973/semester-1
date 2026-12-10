@@ -85,9 +85,13 @@ def injection_demo(conn):
     """
     user_input = "0 OR 1=1"
 
-    unsafe = f"SELECT name, email FROM customers WHERE customer_id = {user_input};"
-    leaked = conn.execute(unsafe).fetchall()
-    print(f"f-string version returned {len(leaked)} customers: every email leaked.")
+    #unsafe = f"SELECT name, email FROM customers WHERE customer_id = {user_input};"
+    #leaked = conn.execute(unsafe).fetchall()
+
+    #demo
+    #for name, email in leaked:
+    #    print(name, email)
+    #print(f"f-string version returned {len(leaked)} customers: every email leaked.")
 
     safe = "SELECT name, email FROM customers WHERE customer_id = ?;"
     rows = conn.execute(safe, (user_input,)).fetchall()
@@ -168,15 +172,15 @@ def main():
     """Run each example in turn, then close the connection, even after an error."""
     conn = get_connection()
     try:
-        print("\n--- Many rows ---");      show_restaurants(conn)
-        print("\n--- One row ---");        show_average_price(conn)
-        print("\n--- ? placeholders ---")
-        show_restaurants_by_cuisine(conn, "Italian")
-        count_orders(conn, 1, 1)
-        print("\n--- SQL injection ---");  injection_demo(conn)
+        #print("\n--- Many rows ---");      show_restaurants(conn)
+        #print("\n--- One row ---");        show_average_price(conn)
+        #print("\n--- ? placeholders ---")
+        #show_restaurants_by_cuisine(conn, "Italian")
+        #count_orders(conn, 1, 1)
+        #print("\n--- SQL injection ---");  injection_demo(conn)
         print("\n--- Changing data ---");  change_data_demo(conn)
-        print("\n--- Catching errors ---"); error_demo(conn)
-        print("\n--- A chart ---");        chart_demo(conn)
+        #print("\n--- Catching errors ---"); error_demo(conn)
+        #print("\n--- A chart ---");        chart_demo(conn)
     finally:
         conn.close()
 

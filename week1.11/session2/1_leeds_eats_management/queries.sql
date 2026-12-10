@@ -22,3 +22,8 @@ PRAGMA foreign_keys = ON;
 
 -- Write your own below, test them out, then put them in your python!
 
+SELECT o.order_id, r.name, o.order_time
+FROM orders o
+LEFT JOIN restaurants r ON o.restaurant_id = r.restaurant_id
+WHERE o.driver_id IS NULL
+ORDER BY o.order_time ASC;
